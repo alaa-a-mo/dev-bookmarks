@@ -2,7 +2,7 @@
 
 A small app for saving and organizing developer learning resources. Built with the Next.js App Router while learning Next.js, as a practice project to apply Server Components, Server Actions, and dynamic routing.
 
-**Live demo:** [vercel-link]
+**Live demo:** https://dev-bookmarks-ebon.vercel.app/
 **Repo:** https://github.com/alaa-a-mo/dev-bookmarks
 
 ## Screenshots
