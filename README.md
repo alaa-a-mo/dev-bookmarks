@@ -1,36 +1,90 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# DevBookmarks
 
-## Getting Started
+A small app for saving and organizing developer learning resources. Built with the Next.js App Router while learning Next.js, as a practice project to apply Server Components, Server Actions, and dynamic routing.
 
-First, run the development server:
+**Live demo:** [vercel-link]
+**Repo:** https://github.com/alaa-a-mo/dev-bookmarks
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## Screenshots
+
+![DevBookmarks Homepage](screenshots/homepage.png)
+
+![Resource Library](screenshots/resources.png)
+
+![Resource Details](screenshots/resource-details.png)
+
+## Features
+
+- Browse all saved resources, with the 3 most recent shown on the home page
+- Filter by category (JavaScript, React, Next.js, CSS) through the URL, e.g. `/resources?category=react`
+- Resource detail pages with dynamic routes and per-page metadata
+- Add a resource through a form that validates on the server
+- Loading skeletons, an error page, and a custom 404 for missing resources
+
+## Tech Stack
+
+- **Next.js** (App Router) and **React**
+- **Tailwind CSS**
+- **Firebase Firestore**, accessed on the server with the Firebase Admin SDK
+- Deployed on **Vercel**
+
+## What I Practiced
+
+- **Server vs Client Components:** pages and lists render on the server, and only the nav link and the form are Client Components
+- **Server Actions:** the form submits to a Server Action, uses `useActionState` for error messages and `isPending` to disable the button while saving, and keeps the user's input when validation fails
+- **Server-side validation:** required fields are checked, and URLs are restricted to `http`/`https` to block `javascript:` links
+- **Dynamic routes:** `/resources/[id]` with `generateMetadata` and `notFound()`
+- **Loading and error handling:** `loading.jsx`, `error.jsx`, and `not-found.jsx`
+- **Cache revalidation:** `revalidatePath` after a new resource is saved
+- **Search params:** the category filter reads from the URL and falls back to "all" if the value isn't valid
+
+## Project Structure
+
+```
+app/
+  page.jsx                 # Home
+  resources/
+    page.jsx               # Library with category filter
+    [id]/page.jsx          # Resource details
+    new/page.jsx           # Add resource
+components/                # Header, resource list, stats, form, etc.
+lib/
+  actions.js               # Server Action
+  resources.js             # Firestore queries
+  firebase-admin.js        # Firebase Admin setup
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running Locally
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Clone the repo and install dependencies:
+   ```bash
+   git clone [your-github-link]
+   cd [repo-name]
+   npm install
+   ```
+2. Create a Firebase project and a Firestore database, then generate a service account key.
+3. Create a `.env.local` file in the project root:
+   ```
+   FIREBASE_PROJECT_ID=your-project-id
+   FIREBASE_CLIENT_EMAIL=your-service-account-email
+   FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+   ```
+4. Start the dev server:
+   ```bash
+   npm run dev
+   ```
+5. Open [http://localhost:3000](http://localhost:3000).
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Resources are stored in a Firestore collection named `resources` with these fields: `title`, `url`, `domain`, `category`, `description`, and `createdAt`.
 
-## Learn More
+## Known Limitations
 
-To learn more about Next.js, take a look at the following resources:
+- The demo is public and has no authentication, so anyone can add a resource
+- There is no edit or delete yet
+- The UI is dark theme only
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Possible Next Steps
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Delete and edit with Server Actions
+- Authentication
+- Search
