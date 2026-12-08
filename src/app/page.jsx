@@ -4,6 +4,8 @@ import WelcomeSection from "@/components/WelcomeSection";
 import { getResources } from "@/lib/resources";
 import Link from "next/link";
 
+export const dynamic = "force-dynamic";
+
 export default async function Home() {
   const resources = await getResources();
   const recentResources = resources.slice(0, 3);

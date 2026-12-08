@@ -2,6 +2,8 @@ import ResourceCategories from "@/components/resources/ResourceCategories";
 import ResourceList from "@/components/resources/ResourceList";
 import { getResources } from "@/lib/resources";
 
+export const dynamic = "force-dynamic";
+
 const VALID_CATEGORIES = ["javascript", "react", "nextjs", "css"];
 
 export const metadata = {
